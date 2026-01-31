@@ -1,65 +1,85 @@
 import Image from "next/image";
+import Link from "next/link";
 
 export default function Home() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <div className="bg-gray-50 text-gray-900 min-h-screen">
+
+      {/* HEADER */}
+      <header className="bg-black text-white text-center p-6">
+        <h1 className="text-3xl font-bold">Ecommerce Portfolio</h1>
+        <p className="text-sm mt-2">Next.js 15 • Tailwind CSS</p>
+      </header>
+
+      {/* NAVBAR */}
+      <nav className="bg-white shadow-md">
+        <ul className="flex justify-center gap-8 p-4 font-medium">
+          <li><Link href="#home">Home</Link></li>
+          <li><Link href="#about">About</Link></li>
+          <li><Link href="#contact">Contact</Link></li>
+        </ul>
+      </nav>
+
+      {/* HOME SECTION */}
+      <section id="home" className="p-10 text-center">
+        <h2 className="text-4xl font-bold mb-4">
+          Welcome to My Store
+        </h2>
+        <p className="mb-6">
+          This is a simple ecommerce portfolio website built with Next.js 15.
+        </p>
+
+        <div className="flex justify-center">
+          <Image
+            src="/product.jpg"
+            alt="Product Image"
+            width={300}
+            height={300}
+            className="rounded-lg shadow-lg"
+          />
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
+      </section>
+
+      {/* ABOUT SECTION */}
+      <section id="about" className="p-10 bg-white text-center">
+        <h2 className="text-3xl font-bold mb-4">About Me</h2>
+        <p className="max-w-2xl mx-auto">
+          I am a Next.js developer specializing in modern ecommerce and portfolio
+          websites using Tailwind CSS and TypeScript. I focus on clean UI and
+          scalable code.
+        </p>
+      </section>
+
+      {/* CONTACT SECTION */}
+      <section id="contact" className="p-10 text-center">
+        <h2 className="text-3xl font-bold mb-6">Contact Us</h2>
+
+        <form className="max-w-md mx-auto flex flex-col gap-4">
+          <input
+            type="text"
+            placeholder="Your Name"
+            className="border p-2 rounded"
+          />
+          <input
+            type="email"
+            placeholder="Your Email"
+            className="border p-2 rounded"
+          />
+          <textarea
+            placeholder="Your Message"
+            className="border p-2 rounded"
+          />
+          <button className="bg-black text-white p-2 rounded hover:bg-gray-800">
+            Send Message
+          </button>
+        </form>
+      </section>
+
+      {/* FOOTER */}
+      <footer className="bg-black text-white text-center p-4">
+        © 2026 Ecommerce Portfolio — All Rights Reserved
+      </footer>
+
     </div>
   );
 }
